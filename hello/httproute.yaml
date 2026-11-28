@@ -11,6 +11,12 @@ spec:
     - name: public-gateway
       namespace: gateway
       sectionName: siegfrid-com
+    # siegfrid.com's own listener, which takes over from the one above.
+    - group: gateway.networking.k8s.io
+      kind: ListenerSet
+      name: siegfrid-com
+      namespace: gateway
+      sectionName: https
   hostnames:
     - hello.siegfrid.com
   rules:

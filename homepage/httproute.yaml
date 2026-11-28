@@ -10,7 +10,7 @@ spec:
   parentRefs:
     - group: gateway.networking.k8s.io
       kind: ListenerSet
-      name: siegfrid-com
+      name: siegfrid-com-public
       namespace: gateway
       sectionName: https
   # Only www: the bare siegfrid.com is outside the listener's *.siegfrid.com,

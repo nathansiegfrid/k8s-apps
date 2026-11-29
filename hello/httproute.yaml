@@ -12,7 +12,6 @@ spec:
       kind: ListenerSet
       name: siegfrid-com-public
       namespace: gateway
-      sectionName: https
   hostnames:
     - hello.siegfrid.com
   rules:

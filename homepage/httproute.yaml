@@ -12,9 +12,7 @@ spec:
       kind: ListenerSet
       name: siegfrid-com-public
       namespace: gateway
-      sectionName: https
-  # Only www: the bare siegfrid.com is outside the listener's *.siegfrid.com,
-  # and a Cloudflare redirect rule sends it here.
+  # Only www: a Cloudflare redirect rule sends the bare siegfrid.com here.
   hostnames:
     - www.siegfrid.com
   rules:

@@ -6,6 +6,9 @@ metadata:
   name: postgres
 spec:
   instances: 1
+  # With one instance, the operator's PodDisruptionBudget allows no evictions,
+  # so a node drain times out. Without it, a drain shuts Postgres down cleanly.
+  enablePDB: false
   storage:
     size: 5Gi
   resources:

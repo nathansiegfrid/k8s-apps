@@ -25,3 +25,4 @@ The namespace is in Istio's ambient mesh, so traffic between pods uses mTLS with
 | `forbidden` | Nothing: a pod that Pod Security must reject, as root with no seccomp profile and its capabilities kept. Each rejection shows in its ReplicaSet's events; a running pod means enforcement is off |
 | `hello` | nginx's hello page in plain text, with the serving pod's name and address, at `hello.siegfrid.com`. Two replicas |
 | `homepage` | The personal homepage at `www.siegfrid.com`, through Cloudflare's proxy. Two replicas |
+| `postgres` | One PostgreSQL instance, backed up to IDrive e2: a base backup daily at 03:00 WIB, and the WAL as it's written, kept for 30 days. `restore-test.yaml`, applied by hand, restores the latest backup into a second cluster |

@@ -1,0 +1,34 @@
+# Where the backups go: an IDrive e2 bucket, off the clouds the cluster runs
+# on. The base backups and the WAL between them make any point in the last
+# 30 days restorable.
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: idrive-e2
+spec:
+  retentionPolicy: 30d
+  configuration:
+    destinationPath: s3://cnpg-backups/
+    endpointURL: https://s3.ap-northeast-1.idrivee2.com
+    s3Credentials:
+      accessKeyId:
+        name: backup-s3
+        key: ACCESS_KEY_ID
+      secretAccessKey:
+        name: backup-s3
+        key: ACCESS_SECRET_KEY
+      region:
+        name: backup-s3
+        key: REGION
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
+  # The plugin's sidecar in the Postgres pod, counted in the namespace's quota.
+  instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+      limits:
+        memory: 256Mi

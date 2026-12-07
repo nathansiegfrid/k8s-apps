@@ -9,6 +9,13 @@ spec:
   # With one instance, the operator's PodDisruptionBudget allows no evictions,
   # so a node drain times out. Without it, a drain shuts Postgres down cleanly.
   enablePDB: false
+  # WAL and base backups go to the object store through CNPG's Barman Cloud
+  # plugin.
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: idrive-e2
   storage:
     size: 5Gi
   resources:

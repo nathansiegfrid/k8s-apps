@@ -1,4 +1,5 @@
-# CNPG's pods talk to the API server, and the operator checks them on 8000.
+# CNPG's pods talk to the API server and send backups out, and the operator
+# checks them on 8000.
 # Only a CiliumNetworkPolicy can select the API server.
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
@@ -23,4 +24,13 @@ spec:
       toPorts:
         - ports:
             - port: "6443"
+              protocol: TCP
+    # Backups to IDrive e2. Its addresses aren't fixed, so this allows any
+    # address outside the cluster on 443 until an egress gateway can allow it
+    # by name.
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "443"
               protocol: TCP

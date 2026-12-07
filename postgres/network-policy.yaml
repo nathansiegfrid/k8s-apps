@@ -6,9 +6,12 @@ kind: CiliumNetworkPolicy
 metadata:
   name: postgres
 spec:
+  # Every CNPG pod in the namespace, so a restored cluster and its recovery job
+  # can fetch backups too.
   endpointSelector:
-    matchLabels:
-      cnpg.io/cluster: postgres
+    matchExpressions:
+      - key: cnpg.io/cluster
+        operator: Exists
   ingress:
     - fromEndpoints:
         - matchLabels:

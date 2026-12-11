@@ -10,12 +10,14 @@ spec:
   # so a node drain times out. Without it, a drain shuts Postgres down cleanly.
   enablePDB: false
   # WAL and base backups go to the object store through CNPG's Barman Cloud
-  # plugin.
+  # plugin, under a new name: archiving refuses a folder that holds another
+  # cluster's WAL, and the previous cluster's is under `postgres`.
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true
       parameters:
         barmanObjectName: idrive-e2
+        serverName: postgres-2
   storage:
     size: 5Gi
   resources:

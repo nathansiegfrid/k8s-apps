@@ -1,6 +1,6 @@
 # Restores the latest backup into a second cluster, to prove the backups work.
 # Applied by hand, so it stays out of kustomization.yaml:
-#   kubectl apply -n tenant-01 -f postgres/restore-test.yaml
+#   kubectl apply -n tenant-01-apps -f postgres/restore-test.yaml
 # It archives no WAL, so it can't write over the original's backups.
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
@@ -18,7 +18,7 @@ spec:
         name: barman-cloud.cloudnative-pg.io
         parameters:
           barmanObjectName: idrive-e2
-          serverName: postgres
+          serverName: postgres-2
   storage:
     size: 1Gi
   resources:

@@ -1,6 +1,6 @@
 # k8s-apps
 
-The apps of `tenant-01` on the homelab cluster. [k8s-fleet](https://github.com/nathansiegfrid/k8s-fleet) creates the tenant's namespace, `tenant-01`, and Flux syncs this repository into it as the tenant's own ServiceAccount, which is `admin` in that namespace only. So a push here is a deploy. Leave namespaces out of the manifests: Flux sets them.
+The apps of `tenant-01` on the homelab cluster. [k8s-fleet](https://github.com/nathansiegfrid/k8s-fleet) creates its namespace, `tenant-01-apps`, and Flux syncs this repository into it as the tenant's own ServiceAccount, which is `admin` in that namespace only. So a push here is a deploy. Leave namespaces out of the manifests: Flux sets them.
 
 ## Getting traffic in
 

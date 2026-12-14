@@ -1,9 +1,10 @@
-# Files matching *.sops.yaml are encrypted for two age recipients (either key
-# can decrypt):
-#   1. Admin workstation: lets the admin edit secrets locally with `sops`.
-#   2. tenant-01: its private key is in the namespace's `sops-age` Secret, which
-#      Flux uses to decrypt on apply. It decrypts only this repository's secrets.
-# After changing recipients, run `sops updatekeys <file>` on existing secrets.
+# Encrypts each *.sops.yaml file to every age key under `age` below. To edit
+# the secrets locally with `sops`, add your public key there. Keep tenant-01's
+# key in the list: Flux decrypts the secrets with it on apply.
+#
+# After adding or removing a key, re-encrypt each file with
+# `sops rotate -i --add-age <key> <file>` or `--rm-age <key>`, which also gives
+# the file a new data key.
 creation_rules:
   - path_regex: \.sops\.ya?ml$
     # Encrypt only the Secret's data.
